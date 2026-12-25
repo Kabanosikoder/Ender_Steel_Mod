@@ -7,8 +7,8 @@
   "item.endersteel.ender_steel_nugget": "Ender Steel Nugget",
 
   "item.endersteel.ender_steel_sword": "Ender Steel Sword",
-  "item.endersteel.ender_steel_sword.pearl_stored": "Stored Pearls: %d/%d",
-  "item.endersteel.ender_steel_sword.pearls_stored": "Stored %d/%d pearls",
+  "item.endersteel.ender_steel_sword.pearl_stored": "Stored Pearls: %s/%s",
+  "item.endersteel.ender_steel_sword.pearls_stored": "Stored %s/%s pearls",
 
   "item.endersteel.ender_steel_pickaxe": "Ender Steel Pickaxe",
   "item.endersteel.ender_steel_axe": "Ender Steel Axe",
@@ -55,7 +55,7 @@
   "enchantment.endersteel.gazing_void.desc": "Right-click to activate. Next hit blinds and immobilizes target",
 
   "enchantment.endersteel.ender_streak": "Ender Streak",
-  "enchantment.endersteel.ender_streak.desc": "Current Streak: %d",
+  "enchantment.endersteel.ender_streak.desc": "Current Streak: %s",
   "enchantment.endersteel.ender_streak.bonus": "Bonus Damage: x%s",
   "enchantment.endersteel.void_strike": "Void Strike",
   "enchantment.endersteel.void_strike.desc": "50% chance to teleport hit enemies within a 5-block radius",
@@ -112,17 +112,17 @@
   "advancement.endersteel.obtain_repulsive_shriek.title": "Sonic Defense",
   "advancement.endersteel.obtain_repulsive_shriek.description": "Obtain the Repulsive Shriek enchantment",
 
-  "tooltip.ender_steel.sword.pearls_stored": "Stored Pearls: %d/%d",
-  "tooltip.ender_steel.sword.current_streak": "Current Streak: %d",
+  "tooltip.ender_steel.sword.pearls_stored": "Stored Pearls: %s/%s",
+  "tooltip.ender_steel.sword.current_streak": "Current Streak: %s",
   "tooltip.ender_steel.sword.bonus_damage": "Bonus Damage: +%s",
   "tooltip.ender_steel.sword.void_strike": "Void Strike: 50%% chance to teleport nearby enemies",
   "tooltip.ender_steel.void_gaze_activate": "Right-click to activate Void Gaze",
   "tooltip.ender_steel.void_gaze_effect": "Next hit blinds and immobilizes target",
   "item.endersteel.ender_steel_sword.void_strike_success": "You hurt your enemy with the Void",
-  "tooltip.void_mace.sockets": "Sockets: %d/%d",
+  "tooltip.void_mace.sockets": "Sockets: %s/%s",
   "tooltip.void_mace.unsocketed": "§7No socket type",
-  "tooltip.void_mace.socket_type.eye": "§5Eye of Ender Socketed (%d/4)",
-  "tooltip.void_mace.socket_type.pearl": "§5Ender Pearl Socketed (%d/4)",
+  "tooltip.void_mace.socket_type.eye": "§5Eye of Ender Socketed (%s/4)",
+  "tooltip.void_mace.socket_type.pearl": "§5Ender Pearl Socketed (%s/4)",
   "message.void_mace.socket_added": "Added %s to Void Mace",
   "message.void_mace.wrong_socket_type": "Cannot add different socket type to an already socketed mace"
 }

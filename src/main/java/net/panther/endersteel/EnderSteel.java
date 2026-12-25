@@ -5,11 +5,14 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig.Type;
+import net.neoforged.neoforge.common.NeoForge;
 import net.panther.endersteel.block.ModBlocks;
+import net.panther.endersteel.block.custom.EnderSteelStareBlock;
 import net.panther.endersteel.component.EnderSteelDataComponents;
 import net.panther.endersteel.config.ModConfig;
 import net.panther.endersteel.effect.ModEffects;
 import net.panther.endersteel.enchantment.ModEnchantmentEffects;
+import net.panther.endersteel.event.EnderSteelArmorEvents;
 import net.panther.endersteel.item.EndSteelArmorMaterials;
 import net.panther.endersteel.item.ModItemGroup;
 import net.panther.endersteel.item.ModItems;
@@ -31,6 +34,9 @@ public class EnderSteel {
         ModItemGroup.TABS.register(modEventBus);
 
         modContainer.registerConfig(Type.COMMON, ModConfig.SPEC);
+
+        EnderSteelArmorEvents.register(NeoForge.EVENT_BUS);
+        EnderSteelStareBlock.LookAtBlockHandler.register(NeoForge.EVENT_BUS);
     }
 
     public static ResourceLocation id(String path) {

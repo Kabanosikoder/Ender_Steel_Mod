@@ -1,8 +1,9 @@
 # Ender Steel Mod
 
 - A Minecraft mod that adds Ender equipment with unique abilities and enchantments.
-- For Minecraft 1.21.1 on NeoForge (version 1.4.0 and newer)
-- Older versions are for Fabric: 1.21.1 (up to 1.3.0) and 1.20.1
+- The `master` branch is the NeoForge version for Minecraft 1.21.1 (mod version 1.4.0 and newer)
+- The Fabric version for 1.21.1 (up to 1.3.0) is on the [`fabric-1.21.1`](https://github.com/Kabanosikoder/Ender_Steel_Mod/tree/fabric-1.21.1) branch
+- Older Fabric versions were for 1.20.1
 - 1.21.1 is the version with the latest features, I will not be backporting to 1.20.1
 
 ## Features
@@ -101,6 +102,11 @@
   - Craft it for some fun interactions such as a staring contest
   - When looked at, it releases a redstone signal (strength 15), perfect for redstone doors or contraptions.
   - If you place a redstone block next to it, it's eye will be permanently open.
+
+## Building
+Requires Java 21.
+- Build: `./gradlew build` (the jar is written to `build/libs/`)
+- Run the client: `./gradlew runClient`
 
 ## Credits
 - Created by Panther aka Kabanosikoder

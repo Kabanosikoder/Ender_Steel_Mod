@@ -96,7 +96,6 @@ public class EnderSteelArmorEvents {
 
         Entity attacker = event.getSource().getEntity();
         if (attacker != null && ModEnchantments.getLevel(player.registryAccess(), ModEnchantments.REPULSIVE_SHRIEK, chestplate) > 0) {
-            // Repulsive Shriek replaces the evasion: it always triggers while there are charges left
             boolean isLastCharge = EnderSteelArmorItem.getCharges(chestplate) == 1;
             if (useCharge(player)) {
                 RepulsiveShriekEffect.onPlayerDamaged(player, attacker, event.getAmount(), isLastCharge);

@@ -21,6 +21,7 @@ public record GravitideEffect() implements EnchantmentEntityEffect {
     @Override
     public void apply(ServerLevel level, int enchantmentLevel, EnchantedItemInUse item, Entity target, Vec3 pos) {
         if (target instanceof LivingEntity victim && item.owner() instanceof Player player) {
+            // Pull
             victim.setDeltaMovement(player.position().subtract(victim.position()).normalize().scale(HIT_PULL_STRENGTH));
             victim.hurtMarked = true;
 
@@ -41,7 +42,9 @@ public record GravitideEffect() implements EnchantmentEntityEffect {
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.75f, 0.25f);
 
+        // Get all entities in radius
         AABB box = new AABB(player.position(), player.position()).inflate(radius);
+        // Apply pull effect to all entities
         for (Entity entity : level.getEntities(player, box)) {
             if (entity instanceof LivingEntity) {
                 Vec3 toPlayer = player.position().subtract(entity.position());

@@ -24,15 +24,17 @@ public class GazingVoidOverlay implements LayeredDraw.Layer {
         int height = guiGraphics.guiHeight();
         int size = Math.min(width, height) / 2;
 
+        // Save current transformation
         PoseStack pose = guiGraphics.pose();
         pose.pushPose();
 
-        // Pulse around the center of the screen
+        // Pulsing
         float time = player.tickCount + deltaTracker.getGameTimeDeltaPartialTick(false);
         float pulse = (float) Math.sin(time * 0.3f) * 0.15f + 1f;
         pose.translate(width / 2f, height / 2f, 0);
         pose.scale(pulse, pulse, 1f);
 
+        // Draw Eye
         guiGraphics.blit(EYE_TEXTURE, -size / 2, -size / 2, 0, 0, size, size, size, size);
 
         pose.popPose();

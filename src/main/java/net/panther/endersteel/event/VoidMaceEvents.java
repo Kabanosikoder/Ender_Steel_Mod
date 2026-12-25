@@ -12,7 +12,6 @@ public class VoidMaceEvents {
         gameEventBus.addListener(VoidMaceEvents::onRightClickItem);
     }
 
-    /** Pearls and eyes in the off hand socket the mace in the main hand, so they must not be thrown. */
     private static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         ItemStack used = event.getItemStack();
         if ((used.is(Items.ENDER_PEARL) || used.is(Items.ENDER_EYE))

@@ -2,7 +2,6 @@ package net.panther.endersteel.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Written to {@code endersteel-common.toml}. Values can only be read once the config has loaded. */
 public class ModConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
@@ -11,7 +10,7 @@ public class ModConfig {
     public static final ModConfigSpec.IntValue MAX_EVASION_CHARGES;
     public static final ModConfigSpec.IntValue EVASION_COOLDOWN_SECONDS;
 
-    // Enchantments
+    // Enchantment
     public static final ModConfigSpec.IntValue PHANTOM_HARVEST_HEAL_AMOUNT;
     public static final ModConfigSpec.DoubleValue REPULSIVE_SHRIEK_DAMAGE_REFLECTION;
     public static final ModConfigSpec.DoubleValue REPULSIVE_SHRIEK_KNOCKBACK;

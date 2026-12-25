@@ -32,10 +32,10 @@ public class VoidMaceItem extends MaceItem {
     private static final float DASH_RANGE = 3.75f;
     private static final float EFFECT_RADIUS = 6.0f;
 
-    private static final int PULL_COOLDOWN = 60;
+    private static final int PULL_COOLDOWN = 60; // 3 second cooldown
     private static final float PULL_RANGE = 20.0f;
     private static final float PULL_STRENGTH = 1.25f;
-    private static final double PULL_CONE_ANGLE = Math.toRadians(30);
+    private static final double PULL_CONE_ANGLE = Math.toRadians(30); // 30 degree cone
     private static final int GROUND_DURATION = 60;
 
     private static final int MAX_SOCKETS = 4;

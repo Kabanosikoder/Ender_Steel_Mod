@@ -16,6 +16,7 @@ import java.util.Set;
 
 public class TeleportUtil {
     private static final RandomSource random = RandomSource.create();
+    // Maximum blocks to search up/down
     private static final int MAX_SEARCH_UP = 8;
     private static final int MAX_SEARCH_DOWN = 4;
     private static final int MAX_ATTEMPTS = 10;
@@ -37,6 +38,7 @@ public class TeleportUtil {
 
         for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
             double theta = random.nextDouble() * 2 * Math.PI;
+            // Try to find a valid position, starting at current Y and searching up first
             BlockPos.MutableBlockPos checkPos = BlockPos.containing(
                     entity.getX() + radius * Math.cos(theta),
                     startY,
@@ -67,6 +69,7 @@ public class TeleportUtil {
 
         double x = pos.getX() + 0.5;
         double z = pos.getZ() + 0.5;
+        // Distance checks
         double dx = x - entity.getX();
         double dz = z - entity.getZ();
         if (dx * dx + dz * dz > radius * radius) {
@@ -81,7 +84,13 @@ public class TeleportUtil {
         return true;
     }
 
-    /** A valid position has solid ground below and 2 air blocks above */
+    /**
+     * Checks if a position is valid for teleporting
+     * A valid position has solid ground below and 2 air blocks above
+     * @param level The level to check in
+     * @param pos The position to check
+     * @return true if the position is valid for teleporting
+     */
     private static boolean isValidTeleportSpot(Level level, BlockPos pos) {
         return level.getBlockState(pos.below()).isSolid() &&
                 level.getBlockState(pos).isAir() &&
@@ -95,6 +104,7 @@ public class TeleportUtil {
     public static void playTeleportEffects(Entity entity) {
         if (!(entity.level() instanceof ServerLevel level)) return;
 
+        // Play enderman teleport sound
         level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                 SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0f, 1.0f);
 

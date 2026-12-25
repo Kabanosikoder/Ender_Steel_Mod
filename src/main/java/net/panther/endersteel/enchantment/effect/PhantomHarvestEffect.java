@@ -15,7 +15,6 @@ import net.minecraft.world.item.enchantment.effects.EnchantmentEntityEffect;
 import net.minecraft.world.phys.Vec3;
 import net.panther.endersteel.item.custom.EnderSteelArmorItem;
 
-/** Adds an evasion charge on kill with the full armor set. The scythe handles the heal without it. */
 public record PhantomHarvestEffect() implements EnchantmentEntityEffect {
     public static final MapCodec<PhantomHarvestEffect> CODEC = MapCodec.unit(PhantomHarvestEffect::new);
 
@@ -25,6 +24,7 @@ public record PhantomHarvestEffect() implements EnchantmentEntityEffect {
                 && item.owner() instanceof Player player && EnderSteelArmorItem.isWearingFullSet(player)) {
 
             ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
+            // Update charges
             EnderSteelArmorItem.setCharges(chestplate, EnderSteelArmorItem.getCharges(chestplate) + 1);
 
             level.playSound(null, pos.x(), pos.y(), pos.z(),

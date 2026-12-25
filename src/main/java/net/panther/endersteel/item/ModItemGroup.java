@@ -18,12 +18,12 @@ public class ModItemGroup {
                     .title(Component.translatable("itemgroup.ender_steel_group"))
                     .icon(ModItems.ENDER_STEEL_INGOT::toStack)
                     .displayItems((parameters, output) -> {
-                        // Resources
+                        // Resources:
                         output.accept(ModItems.ENDER_STEEL_INGOT);
                         output.accept(ModItems.ENDER_SCRAP);
                         output.accept(ModItems.ENDER_STEEL_UPGRADE_SMITHING_TEMPLATE);
 
-                        // Tools and weapons
+                        // Tools and Weapons
                         output.accept(ModItems.ENDER_STEEL_SWORD);
                         output.accept(ModItems.ENDER_STEEL_PICKAXE);
                         output.accept(ModItems.ENDER_STEEL_AXE);
@@ -44,7 +44,7 @@ public class ModItemGroup {
                         output.accept(ModItems.ENDER_STEEL_BLOCK);
                         output.accept(ModItems.ENDER_REMNANT);
 
-                        // Enchanted books, one per level
+                        // Add enchanted books
                         parameters.holders().lookupOrThrow(Registries.ENCHANTMENT).listElements()
                                 .filter(enchantment -> enchantment.key().location().getNamespace().equals(EnderSteel.MOD_ID))
                                 .forEach(enchantment -> {

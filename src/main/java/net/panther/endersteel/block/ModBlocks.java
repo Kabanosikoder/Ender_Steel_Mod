@@ -9,7 +9,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.panther.endersteel.EnderSteel;
 import net.panther.endersteel.block.custom.EnderSteelStareBlock;
 
-/** The matching block items are registered in {@link net.panther.endersteel.item.ModItems}. */
 public class ModBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(EnderSteel.MOD_ID);
 

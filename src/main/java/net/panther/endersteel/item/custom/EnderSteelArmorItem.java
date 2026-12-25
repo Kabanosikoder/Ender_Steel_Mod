@@ -14,7 +14,6 @@ import net.panther.endersteel.component.EnderSteelDataComponents;
 import net.panther.endersteel.config.ModConfig;
 
 public class EnderSteelArmorItem extends ArmorItem {
-    /** Where the Fabric version stored the charges. Only read, so that existing items keep theirs. */
     private static final String LEGACY_CHARGES_KEY = "evasion_charges";
 
     public EnderSteelArmorItem(Holder<ArmorMaterial> material, Type type, Properties properties) {
@@ -51,7 +50,6 @@ public class EnderSteelArmorItem extends ArmorItem {
         }
     }
 
-    /** Fills the charges of a stack that never had any, and moves a legacy value to the component. */
     public static void initCharges(ItemStack stack) {
         if (!stack.has(EnderSteelDataComponents.EVASION_CHARGES)) {
             setCharges(stack, getCustomData(stack).contains(LEGACY_CHARGES_KEY)

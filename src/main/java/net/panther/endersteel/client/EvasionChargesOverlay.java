@@ -28,9 +28,9 @@ public class EvasionChargesOverlay implements LayeredDraw.Layer {
 
         int charges = EnderSteelArmorItem.getCharges(player.getItemBySlot(EquipmentSlot.CHEST));
         int x = guiGraphics.guiWidth() / 2 - 91; // Same alignment as vanilla bars
-        // leftHeight is where the next bar on the left goes: above the armor bar, however many heart rows there are
         int y = guiGraphics.guiHeight() - minecraft.gui.leftHeight;
 
+        // Draw charge icons
         for (int i = 0; i < ModConfig.MAX_EVASION_CHARGES.get(); i++) {
             guiGraphics.blit(i < charges ? CHARGE_FULL : CHARGE_EMPTY,
                     x + i * (TEXTURE_SIZE + 1), y, 0, 0,

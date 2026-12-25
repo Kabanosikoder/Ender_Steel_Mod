@@ -69,6 +69,7 @@ public class EnderSteelSwordItem extends SwordItem {
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+        // I know this looks bad but it works
         if (attacker.level() instanceof ServerLevel level && target.isAlive() && getStoredPearls(stack) > 0) {
             int streakLevel = ModEnchantments.getLevel(level.registryAccess(), ModEnchantments.ENDER_STREAK, stack);
 
@@ -88,7 +89,7 @@ public class EnderSteelSwordItem extends SwordItem {
         RandomSource random = level.getRandom();
         int currentStreak = getStreak(stack);
 
-        // 50% base + 5% per streak
+        // Calculate chance: 50% base + 5% per streak
         if (random.nextFloat() >= STREAK_BASE_CHANCE + currentStreak * 0.05f) {
             return;
         }
@@ -120,7 +121,6 @@ public class EnderSteelSwordItem extends SwordItem {
         }
     }
 
-    // Mining a block sweeps nearby entities
     @Override
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
         if (level instanceof ServerLevel serverLevel && miner instanceof Player player) {

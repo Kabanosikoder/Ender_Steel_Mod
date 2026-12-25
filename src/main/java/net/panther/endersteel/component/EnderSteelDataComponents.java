@@ -24,7 +24,6 @@ public class EnderSteelDataComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> SOCKET_TYPE =
             register("socket_type", Codec.STRING);
 
-    // Without an explicit stream codec, vanilla syncs the component to clients through the persistent codec.
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, Codec<T> codec) {
         return COMPONENTS.registerComponentType(name, builder -> builder.persistent(codec));
     }

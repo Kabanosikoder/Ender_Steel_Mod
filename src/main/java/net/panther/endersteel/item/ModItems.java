@@ -79,7 +79,6 @@ public class ModItems {
     // Food
     public static final DeferredItem<BagelItem> BAGEL = ITEMS.registerItem("bagel", BagelItem::new);
 
-    // Block items
     public static final DeferredItem<BlockItem> ENDER_STEEL_BLOCK =
             ITEMS.registerSimpleBlockItem(ModBlocks.ENDER_STEEL_BLOCK);
     public static final DeferredItem<BlockItem> ENDER_REMNANT =

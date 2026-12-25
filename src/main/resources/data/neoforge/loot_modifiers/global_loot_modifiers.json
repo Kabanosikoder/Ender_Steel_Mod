@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "endersteel:end_city_template"
+    "endersteel:end_city_template",
+    "endersteel:ancient_city_repulsive_shriek"
   ]
 }

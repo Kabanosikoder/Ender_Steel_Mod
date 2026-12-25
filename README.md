@@ -1,8 +1,9 @@
 # Ender Steel Mod
 
 - A Minecraft mod that adds Ender equipment with unique abilities and enchantments.
-- For 1.20.1 and 1.21.1 Fabric
-- 1.21.1 is the version with the lastest features, I will not be backporting to 1.20.1
+- For Minecraft 1.21.1 on NeoForge (version 1.4.0 and newer)
+- Older versions are for Fabric: 1.21.1 (up to 1.3.0) and 1.20.1
+- 1.21.1 is the version with the latest features, I will not be backporting to 1.20.1
 
 ## Features
 
@@ -16,7 +17,7 @@
 - **Ender Steel Armor Set**:
   - Full set of armor (Helmet, Chestplate, Leggings, Boots)
   - Better than Netherite
-  - Special Ability: 40% chance to evade attacks
+  - Special Ability: 45% chance to evade attacks when wearing the full set
   - Evasion uses charges that recharge after 2 minutes (5 total charges)
   - Some damage is undogeable such as:
     - Suffocation
@@ -52,6 +53,8 @@
       - Burns and inflicts gazing void on nearby entities
 
 ### Enchantments
+- All of them can be found in the enchanting table, except Repulsive Shriek
+
 - **Void Strike**:
   - Ender Steel Sword exclusive (Max Level: 1)
   - 50% chance to teleport hit enemies within a 5-block radius
@@ -85,6 +88,7 @@
 
 - **Repulsive Shriek**:
   - Ender Steel Chestplate exclusive (Max Level: 1)
+  - Only found as an enchanted book in Ancient City chests
   - If you have the full Ender Steel armor set, instead of teleporting you to safety,
   - the chestplate will release a sonic boom that repels nearby mobs and reflects damage onto the attackers.
   - Final charge will do a sonic boom and damage all surrounding entities.

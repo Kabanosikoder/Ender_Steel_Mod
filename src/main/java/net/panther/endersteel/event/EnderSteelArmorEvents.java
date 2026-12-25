@@ -87,14 +87,12 @@ public class EnderSteelArmorEvents {
     }
 
     private static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.isBlocking()) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isBlocking()
+                || !EnderSteelArmorItem.isWearingFullSet(player)) {
             return;
         }
 
         ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (!(chestplate.getItem() instanceof EnderSteelArmorItem)) {
-            return;
-        }
 
         Entity attacker = event.getSource().getEntity();
         if (attacker != null && ModEnchantments.getLevel(player.registryAccess(), ModEnchantments.REPULSIVE_SHRIEK, chestplate) > 0) {

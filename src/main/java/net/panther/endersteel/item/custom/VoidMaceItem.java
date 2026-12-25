@@ -82,11 +82,12 @@ public class VoidMaceItem extends MaceItem {
             return InteractionResultHolder.pass(stack);
         }
 
-        if (!level.isClientSide && hand == InteractionHand.MAIN_HAND) {
+        if (hand == InteractionHand.MAIN_HAND) {
             ItemStack offhandStack = user.getOffhandItem();
             if (offhandStack.is(Items.ENDER_EYE) || offhandStack.is(Items.ENDER_PEARL)) {
                 String type = offhandStack.is(Items.ENDER_EYE) ? EYE_TYPE : PEARL_TYPE;
-                if (addSocket(stack, type, user)) {
+                // The server does the socketing, but the client has to stop here too or it would predict a dash
+                if (!level.isClientSide && addSocket(stack, type, user)) {
                     offhandStack.shrink(1);
                     user.displayClientMessage(Component.translatable("message.void_mace.socket_added",
                             type.equals(EYE_TYPE) ? "Eye of Ender" : "Ender Pearl"), true);

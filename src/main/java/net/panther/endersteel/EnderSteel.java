@@ -13,6 +13,7 @@ import net.panther.endersteel.config.ModConfig;
 import net.panther.endersteel.effect.ModEffects;
 import net.panther.endersteel.enchantment.ModEnchantmentEffects;
 import net.panther.endersteel.event.EnderSteelArmorEvents;
+import net.panther.endersteel.event.VoidMaceEvents;
 import net.panther.endersteel.item.EndSteelArmorMaterials;
 import net.panther.endersteel.item.ModItemGroup;
 import net.panther.endersteel.item.ModItems;
@@ -36,6 +37,7 @@ public class EnderSteel {
         modContainer.registerConfig(Type.COMMON, ModConfig.SPEC);
 
         EnderSteelArmorEvents.register(NeoForge.EVENT_BUS);
+        VoidMaceEvents.register(NeoForge.EVENT_BUS);
         EnderSteelStareBlock.LookAtBlockHandler.register(NeoForge.EVENT_BUS);
     }
 

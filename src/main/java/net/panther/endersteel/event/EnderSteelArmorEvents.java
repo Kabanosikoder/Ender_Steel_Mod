@@ -8,14 +8,18 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.panther.endersteel.config.ModConfig;
+import net.panther.endersteel.enchantment.ModEnchantments;
+import net.panther.endersteel.enchantment.effect.RepulsiveShriekEffect;
 import net.panther.endersteel.item.custom.EnderSteelArmorItem;
 import net.panther.endersteel.util.TeleportUtil;
 
@@ -43,6 +47,7 @@ public class EnderSteelArmorEvents {
     public static void register(IEventBus gameEventBus) {
         gameEventBus.addListener(EnderSteelArmorEvents::onPlayerLoggedIn);
         gameEventBus.addListener(EnderSteelArmorEvents::onServerTick);
+        gameEventBus.addListener(EnderSteelArmorEvents::onIncomingDamage);
     }
 
     private static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
@@ -81,7 +86,29 @@ public class EnderSteelArmorEvents {
         CustomData.update(DataComponents.CUSTOM_DATA, chestplate, tag -> tag.putInt(EVASION_COOLDOWN_KEY, cooldown));
     }
 
-    // TODO Mixin replacement: tryEvade and useCharge are called from the LivingIncomingDamageEvent handler.
+    private static void onIncomingDamage(LivingIncomingDamageEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isBlocking()) {
+            return;
+        }
+
+        ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (!(chestplate.getItem() instanceof EnderSteelArmorItem)) {
+            return;
+        }
+
+        Entity attacker = event.getSource().getEntity();
+        if (attacker != null && ModEnchantments.getLevel(player.registryAccess(), ModEnchantments.REPULSIVE_SHRIEK, chestplate) > 0) {
+            // Repulsive Shriek replaces the evasion: it always triggers while there are charges left
+            boolean isLastCharge = EnderSteelArmorItem.getCharges(chestplate) == 1;
+            if (useCharge(player)) {
+                RepulsiveShriekEffect.onPlayerDamaged(player, attacker, event.getAmount(), isLastCharge);
+                event.setCanceled(true);
+            }
+        } else if (tryEvade(player, event.getSource())) {
+            event.setCanceled(true);
+        }
+    }
+
     public static boolean tryEvade(Player player, DamageSource source) {
         if (!(player instanceof ServerPlayer) || UNDODGEABLE_DAMAGE.stream().anyMatch(source::is)) {
             return false;

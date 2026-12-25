@@ -16,7 +16,8 @@ import java.util.Set;
 
 public class TeleportUtil {
     private static final RandomSource random = RandomSource.create();
-    private static final int MAX_VERTICAL_SEARCH = 8;
+    private static final int MAX_SEARCH_UP = 8;
+    private static final int MAX_SEARCH_DOWN = 4;
     private static final int MAX_ATTEMPTS = 10;
 
     /**
@@ -41,17 +42,16 @@ public class TeleportUtil {
                     startY,
                     entity.getZ() + radius * Math.sin(theta)).mutable();
 
-            // First try going up aggressively. The offsets add up, so the steps grow: 0, 1, 3, 6, 10...
-            for (int y = 0; y <= MAX_VERTICAL_SEARCH * 2; y++) {
-                if (tryTeleportTo(level, entity, checkPos.setY(checkPos.getY() + y), radius, addGlowingEffect)) {
+            // First try going up
+            for (int y = 0; y <= MAX_SEARCH_UP; y++) {
+                if (tryTeleportTo(level, entity, checkPos.setY(startY + y), radius, addGlowingEffect)) {
                     return true;
                 }
             }
 
             // Only if it can't go up, try going down a shorter distance
-            checkPos.setY(startY);
-            for (int y = 1; y <= MAX_VERTICAL_SEARCH / 2; y++) {
-                if (tryTeleportTo(level, entity, checkPos.setY(checkPos.getY() - y), radius, addGlowingEffect)) {
+            for (int y = 1; y <= MAX_SEARCH_DOWN; y++) {
+                if (tryTeleportTo(level, entity, checkPos.setY(startY - y), radius, addGlowingEffect)) {
                     return true;
                 }
             }

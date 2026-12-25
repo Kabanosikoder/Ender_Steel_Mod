@@ -32,7 +32,7 @@ public class ModEffects {
         public boolean applyEffectTick(LivingEntity entity, int amplifier) {
             if (entity.level() instanceof ServerLevel level) {
                 RandomSource random = entity.getRandom();
-                entity.push((random.nextDouble() - 1) * 0.2, 0, (random.nextDouble() - 1) * 0.2);
+                entity.push((random.nextDouble() - 0.5) * 0.4, 0, (random.nextDouble() - 0.5) * 0.4);
                 entity.hurtMarked = true;
 
                 for (int i = 0; i < 2; i++) {

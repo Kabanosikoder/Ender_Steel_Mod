@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": [
+    "endersteel:ender_remnant_large",
+    "endersteel:ender_remnant_small"
+  ],
+  "step": "underground_ores"
+}

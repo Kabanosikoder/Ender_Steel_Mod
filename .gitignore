@@ -28,7 +28,7 @@ bin/
 
 *.DS_Store
 
-# fabric
+# minecraft
 
 run/
 
@@ -38,3 +38,7 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# datagen cache
+
+**/src/generated/**/.cache/

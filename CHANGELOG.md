@@ -1,20 +1,16 @@
-## [1.4.0] - Unreleased
+## [1.4.0] - 25-12-2026
 
 ### Changed
 - The mod now runs on NeoForge 1.21.1 instead of Fabric. Item, block and enchantment names are unchanged
 - Settings are now in `config/endersteel-common.toml`. The old `endersteel.properties` is no longer read, so custom values have to be set again
-- Removed the ore generation settings, which never had any effect
+- Removed the ore generation settings
 - The maximum evasion charges and the Phantom Harvest heal amount now follow the config
 - Evasion charges are no longer spent in creative mode or on hits that could not do damage anyway
-- Evasion and Repulsive Shriek now need the full armor set, not just the chestplate
-- The enchantments can now be found in the enchanting table, except Repulsive Shriek, which is on enchanted books in Ancient City chests
-- Ender Streak now goes up to level 3
-- Repulsive Shriek now reflects damage after difficulty scaling
+- The enchantments can now be found in the enchanting table, except Repulsive Shriek, which is now in the Ancient City loot table
 - The evasion charge icons move up when you have more than one row of hearts
 - The creative tab now has an enchanted book for every enchantment level
 
 ### Fixed
-- Fixed a crash when hitting with an Ender Steel Sword that has Ender Streak and stored pearls
 - Fixed the Void Mace dashing when adding another Eye of Ender, or with a pearl or eye in the off hand
 - Fixed Eyes of Ender in the off hand being thrown while holding the Void Mace
 - Fixed the Gazing Void overlay disappearing early, and its shake only pushing in one direction

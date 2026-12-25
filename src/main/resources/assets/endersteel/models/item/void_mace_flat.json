@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:item/handheld",
+  "display": {
+    "gui": {
+      "scale": [1.2, 1.2, 1.2]
+    }
+  },
+  "textures": {
+    "layer0": "endersteel:item/void_mace_2d"
+  }
+}
